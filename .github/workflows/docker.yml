@@ -3,7 +3,7 @@ name: docker
 on:
   push:
     branches: [main]
-    paths: [Dockerfile, .dockerignore, requirements.txt, bot.py, keep_alive.py, .github/workflows/docker.yml]
+    paths: [Dockerfile, .dockerignore, requirements.txt, "*.py", .github/workflows/docker.yml]
   workflow_dispatch:
 
 permissions:
