@@ -26,6 +26,7 @@ CAMPOS = {
     "openings": ("role", "projectName", "description", "acceptsBeginners", "status", "openedAt"),
     "showcase": ("name", "genre", "engine", "pitch", "itchUrl", "buildUrl", "updatedAt"),
 }
+ORDEM = {"events": "date", "openings": "openedAt", "showcase": "updatedAt"}  # mais recentes primeiro
 SEGUNDOS_CACHE = 300
 MAX_ITENS = 8
 
@@ -63,23 +64,25 @@ async def listar(colecao: str) -> list[dict]:
     guardado = _cache.get(colecao)
     if guardado and time.monotonic() - guardado[0] < SEGUNDOS_CACHE:
         return guardado[1]
-    itens, pagina = [], ""
     try:
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=15)) as sessao:
             cabecalho = {"Authorization": f"Bearer {await _entrar(sessao)}"}
-            while True:
-                filtros = [("pageSize", "300"), *(("mask.fieldPaths", c) for c in CAMPOS[colecao])]
-                if pagina:
-                    filtros.append(("pageToken", pagina))
-                async with sessao.get(f"{BANCO}/{colecao}", params=filtros, headers=cabecalho) as r:
-                    if r.status != 200:
-                        raise Indisponivel(f"{colecao}: o banco respondeu {r.status}")
-                    resposta = await r.json()
-                for doc in resposta.get("documents", []):
-                    itens.append({nome: _valor(v) for nome, v in doc.get("fields", {}).items()})
-                pagina = resposta.get("nextPageToken", "")
-                if not pagina:
-                    break
+            # O banco recusa a listagem simples (GET) desta conta, mas aceita consultas
+            consulta = {
+                "from": [{"collectionId": colecao}],
+                "select": {"fields": [{"fieldPath": c} for c in CAMPOS[colecao]]},
+                "orderBy": [{"field": {"fieldPath": ORDEM[colecao]}, "direction": "DESCENDING"}],
+                "limit": 300,
+            }
+            async with sessao.post(f"{BANCO}:runQuery", json={"structuredQuery": consulta}, headers=cabecalho) as r:
+                if r.status != 200:
+                    raise Indisponivel(f"{colecao}: o banco respondeu {r.status}")
+                resposta = await r.json()
+            itens = [
+                {nome: _valor(v) for nome, v in linha["document"].get("fields", {}).items()}
+                for linha in resposta
+                if "document" in linha
+            ]
     except (aiohttp.ClientError, TimeoutError, ValueError, KeyError) as erro:
         raise Indisponivel(repr(erro)) from erro
     _cache[colecao] = (time.monotonic(), itens)
