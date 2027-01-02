@@ -47,6 +47,39 @@ FAQ = {
     ),
 }
 
+# Guia publicado pelo !guia. Um #canal que existir no servidor vira link.
+GUIA = {
+    "🎫 Precisa de ajuda?": (
+        "Escreva sua dúvida no #suporte, **em uma mensagem só**. O bot abre um tópico só para ela "
+        "e a IA responde primeiro. Continue a conversa por lá e mande prints se ajudar."
+    ),
+    "🔘 Botões do ticket": (
+        "• **Área:** mostra dicas e avisa as pessoas certas.\n"
+        "• **🙋 Chamar mentor:** quando precisar de uma pessoa.\n"
+        "• **✅ Resolvido:** fecha o ticket e dá 1 ponto a quem ajudou."
+    ),
+    "🎮 Áreas e projetos": (
+        "Pegue sua área em #escolha_área e seus projetos em #escolha_projeto. "
+        "Marque **todos** os seus projetos juntos: o que ficar desmarcado é removido."
+    ),
+    "⌨️ Comandos": (
+        "`!agenda` próximos eventos\n"
+        "`!vagas` vagas abertas nos projetos\n"
+        "`!vitrine` jogos da Liga\n"
+        "`!jam` game jam atual\n"
+        "`!ranking` quem mais ajudou\n"
+        "`!faq` regras, horários e links\n"
+        "`!ajuda` todos os comandos"
+    ),
+    "📏 Combinados": (
+        "• A IA pode errar: confira antes de usar a resposta.\n"
+        "• Não mande senhas, documentos nem dados pessoais. Textos e imagens dos tickets vão para "
+        "um serviço externo de IA (Groq).\n"
+        "• Os tickets são públicos. Assunto delicado? Fale em particular com a Diretoria.\n"
+        "• Não abra vários tickets sobre a mesma coisa nem use o bot para spam."
+    ),
+}
+
 # Áreas dos tickets: edite os textos à vontade (até 25 áreas).
 # chave: (emoji, nome, dicas)
 AREAS = {

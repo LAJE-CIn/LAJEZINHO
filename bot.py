@@ -9,6 +9,7 @@ lajerh.py    agenda, vagas e vitrine do LAJE RH
 ia.py        conversa com a IA
 """
 import logging
+import re
 
 import discord
 from aiohttp import web
@@ -18,7 +19,7 @@ import config
 import lajerh
 import paginas
 from cargos import Cargos, achar_cargo
-from conteudo import CARGOS_AREAS, FAQ, PROJETOS
+from conteudo import CARGOS_AREAS, FAQ, GUIA, PROJETOS
 from jam import Jam, SemJam
 from lajerh import LajeRH
 from tickets import Tickets, cortar, eh_canal_suporte
@@ -142,6 +143,31 @@ async def faq(ctx: commands.Context, *, assunto: str = ""):
     if len(achados) > 5:
         embed.set_footer(text="Mais assuntos: " + cortar(", ".join(list(achados)[5:]), 500))
     await ctx.send(embed=embed)
+
+
+def ligar_canais(texto: str, guild: discord.Guild) -> str:
+    """Troca #nome pelo link do canal, se ele existir."""
+    canais = {c.name: c.mention for c in guild.text_channels}
+    return re.sub(r"#([\w-]+)", lambda m: canais.get(m[1], m[0]), texto)
+
+
+@bot.command(aliases=["comousar"])
+@commands.has_permissions(manage_threads=True)
+async def guia(ctx: commands.Context):
+    """Publica e fixa o guia de uso do bot neste canal (equipe)."""
+    embed = discord.Embed(
+        title="🤖 Como usar o Lajezinho",
+        description="O bot da LAJE ajuda com dúvidas, projetos e eventos.",
+        color=discord.Color.blurple(),
+    )
+    for titulo, texto in GUIA.items():
+        embed.add_field(name=titulo, value=cortar(ligar_canais(texto, ctx.guild), 1024), inline=False)
+    mensagem = await ctx.send(embed=embed)
+    for acao in (mensagem.pin, ctx.message.delete):  # opcionais: dependem de permissão
+        try:
+            await acao()
+        except discord.HTTPException:
+            pass
 
 
 @bot.command()

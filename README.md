@@ -8,7 +8,7 @@ Bot para ajudar os membros da LAJE no discord
 - **LAJE RH:** `!agenda`, `!vagas` e `!vitrine` mostram os dados do portal.
 - **Ranking:** `!ranking` mostra quem mais ajudou.
 
-Use `!ajuda` para ver todos os comandos e `!diagnostico` para conferir as permissões.
+Use `!guia` para publicar o guia de uso em um canal, `!ajuda` para ver todos os comandos e `!diagnostico` para conferir as permissões.
 
 ## Como rodar
 1. Copie `.env.example` para `.env` e preencha.
