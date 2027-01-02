@@ -21,9 +21,25 @@ CARGOS_AREAS = {
 # Informações da Liga. O !faq mostra e a IA usa nas respostas.
 # Tópicos vazios ficam escondidos; crie outros se quiser.
 FAQ = {
-    "Regras": "",
-    "Horários": "",
-    "Projetos": "Projetos atuais: " + ", ".join(PROJETOS) + ".",
+    "Regras": (
+        "1. **Respeito sempre:** nada de ofensa, assédio, discriminação ou exposição de alguém.\n"
+        "2. **Críticas ao jogo, não à pessoa:** diga o que pode melhorar e como.\n"
+        "3. **Cada assunto no seu canal:** dúvidas vão no `#suporte`.\n"
+        "4. **Sem spam:** nem divulgação repetida, nem marcar todo mundo sem motivo.\n"
+        "5. **Dê crédito:** só use arte, som e código que você pode usar, e cite quem fez.\n"
+        "6. **Cuide do seu time:** avise cedo se não puder cumprir algo.\n"
+        "7. **Nada ilegal ou impróprio:** sem pirataria, conteúdo adulto ou dados pessoais.\n"
+        "8. **Problemas?** Fale em particular com a Diretoria."
+    ),
+    "Horários": (
+        "• **Reuniões e eventos:** as datas são divulgadas no canal `#avisos`.\n"
+        "• **Suporte:** abra um ticket no `#suporte` a qualquer hora. "
+        "Os mentores respondem quando estiverem disponíveis."
+    ),
+    "Projetos": (
+        "Projetos atuais: " + ", ".join(PROJETOS) + ".\n"
+        "Para entrar nos canais de um projeto, marque-o no menu do canal `#escolha_projeto`."
+    ),
     "Links úteis": (
         "• [Documentação da Godot](https://docs.godotengine.org/)\n"
         "• [Unity Learn](https://learn.unity.com/)\n"
