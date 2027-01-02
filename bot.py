@@ -128,7 +128,8 @@ async def ajuda(ctx: commands.Context):
 @bot.command(aliases=["teste"])
 async def ping(ctx: commands.Context):
     """Mostra se o bot está respondendo."""
-    await ctx.send(f"🏓 Pong! Latência: `{bot.latency * 1000:.0f}ms`")
+    latencia = round(bot.latency * 1000)
+    await ctx.send(f"🏓 **Pong!** O bot da Liga está ativo e respondendo! (Latência: `{latencia}ms`)")
 
 
 @bot.command(usage="[assunto]")
