@@ -5,6 +5,7 @@ import re
 import aiohttp
 
 import config
+import lajerh
 from conteudo import FAQ
 
 log = logging.getLogger("lajezinho.ia")
@@ -30,6 +31,7 @@ async def responder(mensagens: list[dict], imagens: list[str]) -> str | None:
     if not config.IA_ATIVA:
         return None
     mensagens = [dict(m) for m in mensagens]
+    atual = await lajerh.resumo_para_ia()
     if imagens:
         mensagens[-1]["content"] = [
             {"type": "text", "text": mensagens[-1]["content"]},
@@ -38,7 +40,7 @@ async def responder(mensagens: list[dict], imagens: list[str]) -> str | None:
     modelo = config.IA_MODELO_IMAGEM if imagens else config.IA_MODELO
     corpo = {
         "model": modelo,
-        "messages": [{"role": "system", "content": INSTRUCAO}, *mensagens],
+        "messages": [{"role": "system", "content": f"{INSTRUCAO}\n{atual}"}, *mensagens],
         "max_completion_tokens": 1200,
     }
     if "groq.com" in config.IA_URL:  # menos raciocínio = resposta rápida e dentro do limite

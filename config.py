@@ -1,11 +1,14 @@
 """Lê as configurações do arquivo .env."""
 import os
+from datetime import timedelta, timezone
 
 from dotenv import load_dotenv
 
 from conteudo import AREAS
 
 load_dotenv()
+
+BRASILIA = timezone(timedelta(hours=-3))
 
 
 def _ref(nome: str) -> str:
@@ -30,3 +33,8 @@ IA_URL = (os.getenv("IA_URL") or "https://api.groq.com/openai/v1").rstrip("/")
 IA_MODELO = os.getenv("IA_MODELO") or "openai/gpt-oss-120b"
 IA_MODELO_IMAGEM = os.getenv("IA_MODELO_IMAGEM") or "qwen/qwen3.8-27b"
 IA_ATIVA = bool(IA_CHAVE or os.getenv("IA_URL"))
+
+# Conta do bot no LAJE RH (membro comum, nunca administrador)
+LAJERH_CHAVE = os.getenv("LAJERH_CHAVE")
+LAJERH_EMAIL = os.getenv("LAJERH_EMAIL")
+LAJERH_SENHA = os.getenv("LAJERH_SENHA")

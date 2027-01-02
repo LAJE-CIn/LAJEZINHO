@@ -5,6 +5,7 @@ tickets.py   suporte, mentores e ranking
 cargos.py    painéis de áreas e projetos
 jam.py       game jams
 paginas.py   site com termos e privacidade
+lajerh.py    agenda, vagas e vitrine do LAJE RH
 ia.py        conversa com a IA
 """
 import logging
@@ -14,10 +15,12 @@ from aiohttp import web
 from discord.ext import commands
 
 import config
+import lajerh
 import paginas
 from cargos import Cargos, achar_cargo
 from conteudo import CARGOS_AREAS, FAQ, PROJETOS
 from jam import Jam, SemJam
+from lajerh import LajeRH
 from tickets import Tickets, cortar, eh_canal_suporte
 
 log = logging.getLogger("lajezinho")
@@ -42,6 +45,7 @@ class Lajezinho(commands.Bot):
         await self.add_cog(Tickets(self))
         await self.add_cog(Jam(self))
         await self.add_cog(Cargos(self))
+        await self.add_cog(LajeRH())
 
         # Página que o Render e os monitores de uptime consultam
         app = web.Application()
@@ -153,6 +157,7 @@ async def diagnostico(ctx: commands.Context):
         "Ver histórico de mensagens": perms.read_message_history,
         "Inserir links": perms.embed_links,
         "IA configurada": config.IA_ATIVA,
+        "LAJE RH configurado": lajerh.ativo(),
     }
     nomes = [*PROJETOS, *(nome for nome, _ in CARGOS_AREAS.values())]
     escolhiveis = [c for c in (achar_cargo(ctx.guild, n) for n in nomes) if c]

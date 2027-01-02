@@ -5,6 +5,7 @@ Bot para ajudar os membros da LAJE no discord
 - **Suporte:** cada mensagem no canal de suporte vira um ticket, com IA, botões e aviso aos mentores.
 - **Cargos:** `!cargos` publica o painel de áreas e `!projetos`, o menu de projetos.
 - **Game jams:** `!jam` cuida de inscrição, tema, equipes e lembretes.
+- **LAJE RH:** `!agenda`, `!vagas` e `!vitrine` mostram os dados do portal.
 - **Ranking:** `!ranking` mostra quem mais ajudou.
 
 Use `!ajuda` para ver todos os comandos e `!diagnostico` para conferir as permissões.
